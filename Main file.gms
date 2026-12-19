@@ -146,8 +146,16 @@ $offtext
 ** to accelerate the run time - the parameters loaded from xlsx are stored as gdx files that can be loaded more quickly.
 ** The gdx file is provided with the supplementary data, but if the excel file is updated then the above Connect code - if commented out - needs to be again included.
 $gdxIn replication_data.gdx
-$loadDC ConversionMatrix FAOprices FAOprod FAOexport_allitems FAOimport_allitems DepRatios nutritionmatrix FAOpop Uwingabire_study 
+$loadDC ConversionMatrix FAOprices FAOprod FAOexport_allitems FAOimport_allitems DepRatios nutritionmatrix FAOpop Uwingabire_study
 
+** Conversion matrix: the revised matrix (default) replaces the originally published one, see ConversionMatrix/README.md
+** run with --convmatrix=original to reproduce the results reported in Feuerbacher (2025)
+$if not set convmatrix $set convmatrix revised
+$ifThenI %convmatrix%==revised
+$gdxIn ConversionMatrix/conversion_matrix_revised.gdx
+$loadDCR ConversionMatrix
+$gdxIn
+$endIf
 
 FAOsubregpop(FAOsubreg,i, year)  = map_i_FAOsubreg(i,FAOsubreg) * FAOpop(i,year);
 
